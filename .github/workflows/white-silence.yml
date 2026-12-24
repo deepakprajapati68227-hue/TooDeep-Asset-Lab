@@ -18,7 +18,7 @@ jobs:
           node-version: '22'
       - run: |
           mkdir -p output
-          for asset in station props; do
+          for asset in station props guard weapon; do
             npx -y sculta-3d@0.5.0 eval --scene --out output/$asset.glb --render output/$asset.png --view iso --size 768 white-silence/assets/$asset.sculta
             test -s output/$asset.glb
           done
