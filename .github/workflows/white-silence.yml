@@ -22,11 +22,18 @@ jobs:
             npx -y sculta-3d@0.5.0 eval --scene --out output/$asset.glb --render output/$asset.png --view iso --size 768 white-silence/assets/$asset.sculta
             test -s output/$asset.glb
           done
-      - run: |
-          python3 white-silence/assets/collect.py
-          cp -r white-silence/assets/downloaded output/textures
       - uses: actions/upload-artifact@v4
         with:
           name: white-silence-assets
           path: output/
+          retention-days: 7
+      - name: Collect external textures
+        continue-on-error: true
+        run: python3 white-silence/assets/collect.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: white-silence-textures
+          path: white-silence/assets/downloaded/
+          if-no-files-found: warn
           retention-days: 7
