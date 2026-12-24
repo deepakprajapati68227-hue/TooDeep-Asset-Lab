@@ -35,6 +35,15 @@ for page in ['https://vinish.dev/free-3d-models/soldiers','https://vinish.dev/fr
                 print('Downloaded model',name,len(data))
     except Exception as e: print('Model collection',repr(e))
 
+for name in ['winter-soldier','infantry-soldier']:
+    try:
+        url='https://vinish-models.pages.dev/soldiers/'+name+'.glb'
+        data=fetch(url)
+        assert data[:4]==b'glTF'
+        (out/(name+'.glb')).write_bytes(data)
+        print('Downloaded model',name,len(data))
+    except Exception as e: print('Model download failed',name,repr(e))
+
 for p in out.rglob('*.glb'):
     data=p.read_bytes()
     magic,version,length=struct.unpack_from('<4sII',data)
