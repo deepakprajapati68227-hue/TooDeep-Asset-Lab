@@ -4,6 +4,7 @@ export class Campaign {
  constructor(chapters,onChange){this.chapters=chapters;this.onChange=onChange;this.state={chapter:0,step:0,intel:[],complete:false};this.sequence=[];try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Number.isInteger(s.chapter)&&s.chapter>=0&&s.chapter<chapters.length&&Number.isInteger(s.step)&&s.step>=0&&s.step<chapters[s.chapter].objectives.length&&Array.isArray(s.intel))this.state=s;}catch{}}
  get chapter(){return this.chapters[this.state.chapter];}
  get objective(){return this.state.complete?null:this.chapter.objectives[this.state.step];}
+ get clue(){return this.puzzle?'Maintenance note: '+this.puzzle.join(' → '):null;}
  get puzzle(){return puzzles[this.objective?.[0]]||null;}
  save(){try{localStorage.setItem(KEY,JSON.stringify(this.state));}catch{}this.onChange?.(this);}
  interact(id){if(this.state.complete||this.objective?.[0]!==id)return false;if(this.puzzle)return 'puzzle';this.advance();return true;}
