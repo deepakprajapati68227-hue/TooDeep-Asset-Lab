@@ -65,6 +65,22 @@ try:
     print('Mint listing paths',sorted(set(re.findall(r'href="([^"]*free-3d-models[^"]*)"',source)))[:50])
 except Exception as e: print('Mint discovery failed',repr(e))
 
+for slug in ['military-barracks-building','military-checkpoint','concrete-bunker','underground-bunker-room']:
+    try:
+        page='https://mint.gg/free-3d-models/'+slug
+        source=html.unescape(fetch(page).decode()).replace('\\/','/')
+        print('Mint detail',slug,'CC0',bool(re.search(r'CC0|Creative Commons Zero',source,re.I)))
+        links=sorted(set(re.findall(r'https?://[^"\s<>\\]+?\.glb(?:\?[^"\s<>\\]*)?',source)))
+        print('Mint detail GLBs',slug,links[:10])
+        for m in list(re.finditer(r'\.glb|downloadUrl|download_url',source,re.I))[:12]:
+            print('Mint link context',source[max(0,m.start()-100):m.end()+120])
+        if re.search(r'CC0|Creative Commons Zero',source,re.I) and len(links)==1:
+            data=fetch(links[0])
+            assert data[:4]==b'glTF'
+            (out/(slug+'.glb')).write_bytes(data)
+            print('Mint downloaded',slug,len(data))
+    except Exception as e: print('Mint detail error',slug,repr(e))
+
 for p in out.rglob('*.glb'):
     data=p.read_bytes()
     magic,version,length=struct.unpack_from('<4sII',data)
