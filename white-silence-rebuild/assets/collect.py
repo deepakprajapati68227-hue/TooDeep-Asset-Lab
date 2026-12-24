@@ -56,6 +56,15 @@ for name in ['army-gate-checkpoint','army-barracks','army-watchtower']:
             break
         except Exception as e: print('Building candidate failed',url,repr(e))
 
+# Inspect public Mint listing for model URLs; do not accept unverified licenses.
+try:
+    page='https://mint.gg/free-3d-models/collection/military-bases-and-bunkers/realistic'
+    source=html.unescape(fetch(page).decode()).replace('\\/','/')
+    links=sorted(set(re.findall(r'https?://[^"\s<>\\]+?\.glb(?:\?[^"\s<>\\]*)?',source)))
+    print('Mint public GLB candidates',links[:30])
+    print('Mint listing paths',sorted(set(re.findall(r'href="([^"]*free-3d-models[^"]*)"',source)))[:50])
+except Exception as e: print('Mint discovery failed',repr(e))
+
 for p in out.rglob('*.glb'):
     data=p.read_bytes()
     magic,version,length=struct.unpack_from('<4sII',data)
