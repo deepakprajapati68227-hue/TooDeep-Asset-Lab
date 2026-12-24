@@ -1,0 +1,7 @@
+body = box(0.18,0.65,0.19) | move(0,0,0.1) | mat("body", color=(0.16,0.19,0.22), roughness=0.55)
+shell = box(0.21,0.4,0.15) | move(0,0.12,0.14) | mat("shell", color=(0.32,0.38,0.4), roughness=0.7)
+front = box(0.13,0.24,0.12) | move(0,0.43,0.12) | mat("front", color=(0.12,0.15,0.17))
+grip = box(0.13,0.14,0.23) | rot(18,0,0) | move(0,-0.18,-0.07) | mat("grip", color=(0.09,0.12,0.14))
+stock = box(0.14,0.23,0.15) | move(0,-0.43,0.1) | mat("stock", color=(0.2,0.24,0.27))
+display = box(0.12,0.1,0.03) | move(0,-0.08,0.24) | mat("display", color=(0.12,0.55,0.62))
+optic = box(0.12,0.12,0.1) | move(0,0.06,0.27) | mat("optic", color=(0.08,0.12,0.15))
