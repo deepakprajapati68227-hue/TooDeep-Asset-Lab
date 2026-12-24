@@ -1,0 +1,23 @@
+name: White Silence Mission Package
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'white-silence-rebuild/assets/package.py'
+      - '.github/workflows/white-silence-package.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 white-silence-rebuild/assets/collect.py
+      - run: python3 white-silence-rebuild/assets/package.py /tmp/white-silence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: white-silence-mission
+          path: /tmp/white-silence
+          if-no-files-found: error
+          retention-days: 7
