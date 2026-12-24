@@ -4,13 +4,15 @@ on:
   push:
     paths:
       - 'white-silence-rebuild/mission/**'
+      - 'white-silence-rebuild/assets/package.py'
+      - 'white-silence-rebuild/assets/collect.py'
       - '.github/workflows/white-silence-browser.yml'
 permissions:
   contents: read
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,11 +23,8 @@ jobs:
           mkdir -p /tmp/ws-site/assets /tmp/ws-test
           cp white-silence-rebuild/mission/index.html /tmp/ws-site/
           echo '[]' > /tmp/ws-site/assets/files.json
-          mkdir -p /tmp/ws-site/full/assets
-          cp /tmp/ws-site/index.html /tmp/ws-site/full/
-          curl -fLsS --retry 2 --max-time 120 https://nightly.link/deepakprajapati68227-hue/TooDeep-Asset-Lab/actions/runs/51634677839/rebuild-assets.zip -o /tmp/ws-assets.zip
-          unzip -j /tmp/ws-assets.zip -d /tmp/ws-site/full/assets
-          python3 -c 'import os,json; p="/tmp/ws-site/full/assets"; open(p+"/files.json","w").write(json.dumps(sorted(os.listdir(p))))'
+          python3 white-silence-rebuild/assets/collect.py
+          python3 white-silence-rebuild/assets/package.py /tmp/ws-site/full
           python3 -m http.server 8080 --directory /tmp/ws-site > /tmp/ws-server.log 2>&1 &
           cd /tmp/ws-test
           npm install --no-audit --no-fund playwright@1.51.1
