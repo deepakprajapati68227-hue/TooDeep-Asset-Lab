@@ -1,0 +1,33 @@
+name: White Silence Source Check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'white-silence-rebuild/mission/**'
+      - '.github/workflows/white-silence-source-check.yml'
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html=Path('white-silence-rebuild/mission/index.html').read_text()
+          scripts=re.findall(r'<script type="module">(.*?)</script>',html,re.S)
+          assert scripts, 'Missing module'
+          Path('/tmp/mission.mjs').write_text('\n'.join(scripts))
+          ids=re.findall(r'\bid="([^"]+)"',html)
+          assert len(ids)==len(set(ids)), 'Duplicate HTML IDs'
+          for name in re.findall(r"getElementById\('([^']+)'\)",scripts[0]):
+              assert name in ids, 'Missing HTML element: '+name
+          print('HTML IDs and module references checked')
+          PY
+          node --check /tmp/mission.mjs
