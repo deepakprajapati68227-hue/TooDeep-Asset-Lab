@@ -1,0 +1,27 @@
+import json, pathlib, urllib.request, struct
+root=pathlib.Path(__file__).parent
+out=root/'downloaded'
+out.mkdir(exist_ok=True)
+def fetch(url):
+    req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+    with urllib.request.urlopen(req,timeout=40) as r: return r.read()
+for name in ['snow_02','snow_05','factory_wall','concrete_floor_painted','painted_concrete','snow_field_2']:
+    try:
+        meta=json.loads(fetch('https://api.polyhaven.com/files/'+name))
+        for channel in ['diff','nor_gl','rough','hdri']:
+            options=meta.get(channel,{}).get('1k',{})
+            for fmt in ['jpg','png','hdr']:
+                if fmt in options:
+                    data=fetch(options[fmt]['url'])
+                    (out/(name+'_'+channel+'.'+fmt)).write_bytes(data)
+                    print(name,channel,len(data))
+                    break
+    except Exception as e: print(name,repr(e))
+for p in out.rglob('*.glb'):
+    data=p.read_bytes()
+    magic,version,length=struct.unpack_from('<4sII',data)
+    assert magic==b'glTF' and version==2 and length==len(data),p
+    size,kind=struct.unpack_from('<II',data,12)
+    assert kind==0x4e4f534a
+    model=json.loads(data[20:20+size])
+    print(p, 'meshes',len(model.get('meshes',[])), 'animations',len(model.get('animations',[])))
