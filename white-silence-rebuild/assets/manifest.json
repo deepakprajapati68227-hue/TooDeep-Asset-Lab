@@ -1,0 +1,90 @@
+{
+  "mission": "Into the White",
+  "assets": [
+    {
+      "id": "checkpoint",
+      "source": "https://nolarth.itch.io/militarycheckpoint",
+      "license": "CC0",
+      "role": "environment",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "watchtower",
+      "source": "https://nolarth.itch.io/militarywatchtower",
+      "license": "CC0",
+      "role": "environment",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "tent",
+      "source": "https://nolarth.itch.io/militarytent",
+      "license": "CC0",
+      "role": "environment",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "winter-soldier",
+      "source": "https://vinish.dev/free-3d-models/soldiers",
+      "license": "CC BY 4.0",
+      "role": "character",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "rigged-soldier",
+      "source": "https://sketchfab.com/3d-models/american-soldier-rigged-5b1967e7f83547be8a1c3ae656ab1ad4",
+      "license": "CC BY (version to confirm)",
+      "role": "character",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "mixamo",
+      "source": "https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html",
+      "license": "Adobe royalty-free game use",
+      "role": "animation",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "snow_02",
+      "source": "https://polyhaven.com/a/snow_02",
+      "license": "CC0",
+      "role": "material/lighting",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "snow_05",
+      "source": "https://polyhaven.com/a/snow_05",
+      "license": "CC0",
+      "role": "material/lighting",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "factory_wall",
+      "source": "https://polyhaven.com/a/factory_wall",
+      "license": "CC0",
+      "role": "material/lighting",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "concrete_floor_painted",
+      "source": "https://polyhaven.com/a/concrete_floor_painted",
+      "license": "CC0",
+      "role": "material/lighting",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "painted_concrete",
+      "source": "https://polyhaven.com/a/painted_concrete",
+      "license": "CC0",
+      "role": "material/lighting",
+      "status": "source listing reviewed; download and technical validation pending"
+    },
+    {
+      "id": "snow_field_2",
+      "source": "https://polyhaven.com/a/snow_field_2",
+      "license": "CC0",
+      "role": "material/lighting",
+      "status": "source listing reviewed; download and technical validation pending"
+    }
+  ],
+  "policy": "No ripped assets; verify provenance and license before release; credit CC BY authors; do not redistribute Mixamo source files separately."
+}
