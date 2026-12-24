@@ -1,0 +1,108 @@
+[
+  {
+    "title": "Into the White",
+    "objectives": [
+      [
+        "log",
+        "Find the maintenance log",
+        "Hayes: Epsilon has been silent for three days."
+      ],
+      [
+        "generator",
+        "Restore power",
+        "Miller: The maintenance log has the switch sequence."
+      ],
+      [
+        "radio",
+        "Contact command",
+        "Morgan: That signal is not ours."
+      ]
+    ]
+  },
+  {
+    "title": "Dead Frequency",
+    "objectives": [
+      [
+        "relay",
+        "Locate the relay",
+        "Morgan: Follow the emergency beacons."
+      ],
+      [
+        "frequency",
+        "Decode the transmission",
+        "Hayes: Someone is deliberately jamming us."
+      ],
+      [
+        "intel",
+        "Recover the recording",
+        "Unknown: Meridian is operational."
+      ]
+    ]
+  },
+  {
+    "title": "Beneath the Ice",
+    "objectives": [
+      [
+        "access",
+        "Find laboratory access",
+        "Miller: There is a whole facility beneath us."
+      ],
+      [
+        "terminal",
+        "Unlock containment",
+        "Fischer: Please get me out."
+      ],
+      [
+        "rescue",
+        "Escort Fischer",
+        "Fischer: Epsilon was only a test."
+      ]
+    ]
+  },
+  {
+    "title": "Broken Orders",
+    "objectives": [
+      [
+        "evidence",
+        "Secure evidence",
+        "Voss: Destroy the archive."
+      ],
+      [
+        "escape",
+        "Reach the emergency exit",
+        "Hayes: We are not following that order."
+      ]
+    ]
+  },
+  {
+    "title": "No Way Home",
+    "objectives": [
+      [
+        "switch",
+        "Restore railway power",
+        "Miller: I'll keep the route clear."
+      ],
+      [
+        "train",
+        "Reach the extraction train",
+        "Morgan: You have one chance."
+      ]
+    ]
+  },
+  {
+    "title": "The Truth",
+    "objectives": [
+      [
+        "dish",
+        "Align the satellite dish",
+        "Fischer: The world needs to see this."
+      ],
+      [
+        "upload",
+        "Transmit the archive",
+        "Morgan: Transmission confirmed."
+      ]
+    ],
+    "epilogue": "Initiate Meridian Phase Two."
+  }
+]
