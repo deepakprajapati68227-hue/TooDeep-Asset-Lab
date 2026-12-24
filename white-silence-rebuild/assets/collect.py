@@ -9,6 +9,7 @@ for name in ['snow_02','snow_05','factory_wall','concrete_floor_painted','painte
     try:
         meta=json.loads(fetch('https://api.polyhaven.com/files/'+name))
         print(name,'available channels',list(meta))
+        meta={k.lower():v for k,v in meta.items()}
         for channel in ['diff','diffuse','albedo','basecolor','nor_gl','rough','roughness','arm','ao','hdri']:
             options=meta.get(channel,{}).get('1k',{})
             for fmt in ['jpg','jpeg','png','hdr','exr','webp']:
