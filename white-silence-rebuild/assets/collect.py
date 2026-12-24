@@ -8,9 +8,10 @@ def fetch(url):
 for name in ['snow_02','snow_05','factory_wall','concrete_floor_painted','painted_concrete','snow_field_2']:
     try:
         meta=json.loads(fetch('https://api.polyhaven.com/files/'+name))
-        for channel in ['diff','nor_gl','rough','hdri']:
+        print(name,'available channels',list(meta))
+        for channel in ['diff','diffuse','albedo','basecolor','nor_gl','rough','roughness','arm','ao','hdri']:
             options=meta.get(channel,{}).get('1k',{})
-            for fmt in ['jpg','png','hdr']:
+            for fmt in ['jpg','jpeg','png','hdr','exr','webp']:
                 if fmt in options:
                     data=fetch(options[fmt]['url'])
                     (out/(name+'_'+channel+'.'+fmt)).write_bytes(data)
