@@ -1,0 +1,117 @@
+
+name: TooDeep Asset Lab
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'models/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asset-lab
+  cancel-in-progress: true
+
+jobs:
+  blender:
+    name: Blender CPU Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check hardware
+        run: |
+          lscpu
+          free -h
+          df -h
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender
+          blender --version
+
+      - name: Generate Blender model
+        run: |
+          mkdir -p output
+
+          if [ -f models/blender.py ]; then
+            /usr/bin/time -v blender \
+              -b -t 2 --python-exit-code 1 \
+              --python models/blender.py
+          else
+            /usr/bin/time -v blender \
+              -b -t 2 --python-exit-code 1 \
+              --python-expr "
+          import bpy
+          bpy.ops.object.select_all(action='SELECT')
+          bpy.ops.object.delete(use_global=False)
+          bpy.ops.mesh.primitive_uv_sphere_add()
+          bpy.ops.export_scene.gltf(
+              filepath='output/blender-test.glb',
+              export_format='GLB'
+          )
+          "
+          fi
+
+      - name: Verify output
+        run: |
+          ls -lh output/
+          find output -name '*.glb' -size +0c | grep .
+
+      - name: Upload Blender assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-assets
+          path: output/
+          retention-days: 1
+
+  sculta:
+    name: Sculta CPU Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate Sculta model
+        run: |
+          mkdir -p output
+
+          if [ -f models/model.sculta ]; then
+            cp models/model.sculta test.sculta
+          else
+            echo 'body = sphere(1)' > test.sculta
+          fi
+
+          /usr/bin/time -v npx -y sculta-3d@0.5.0 \
+            eval --scene \
+            --out output/sculta-test.glb \
+            --render output/sculta-test.png \
+            --view iso \
+            --size 512 \
+            test.sculta
+
+      - name: Verify output
+        run: |
+          ls -lh output/
+          test -s output/sculta-test.glb
+          test -s output/sculta-test.png
+
+      - name: Upload Sculta assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: sculta-assets
+          path: output/
+          retention-days: 1
