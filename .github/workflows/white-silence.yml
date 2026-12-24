@@ -1,0 +1,32 @@
+name: White Silence Assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'white-silence/assets/**'
+      - '.github/workflows/white-silence.yml'
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p output
+          for asset in station props; do
+            npx -y sculta-3d@0.5.0 eval --scene --out output/$asset.glb --render output/$asset.png --view iso --size 768 white-silence/assets/$asset.sculta
+            test -s output/$asset.glb
+          done
+      - run: |
+          python3 white-silence/assets/collect.py
+          cp -r white-silence/assets/downloaded output/textures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: white-silence-assets
+          path: output/
+          retention-days: 7
