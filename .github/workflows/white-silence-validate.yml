@@ -1,0 +1,32 @@
+name: White Silence source validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'white-silence-rebuild/mission/**'
+      - '.github/workflows/white-silence-validate.yml'
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html=Path('white-silence-rebuild/mission/index.html').read_text()
+          scripts=re.findall(r'<script type="module">(.*?)</script>',html,re.S)
+          assert len(scripts)==1
+          Path('/tmp/mission.mjs').write_text(scripts[0])
+          ids=re.findall(r'\bid="([^"]+)"',html)
+          assert len(ids)==len(set(ids)), 'Duplicate HTML IDs'
+          for target in re.findall(r"getElementById\('([^']+)'\)",scripts[0]):
+              assert target in ids, 'Missing DOM ID: '+target
+          PY
+          node --check /tmp/mission.mjs
