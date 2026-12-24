@@ -1,0 +1,49 @@
+{
+  "assets": [
+    {
+      "id": "snow_02",
+      "use": "terrain",
+      "source": "https://polyhaven.com/a/snow_02",
+      "api": "https://api.polyhaven.com/files/snow_02",
+      "license": "CC0",
+      "status": "selected",
+      "resolution": "1k"
+    },
+    {
+      "id": "snow_05",
+      "use": "roads",
+      "source": "https://polyhaven.com/a/snow_05",
+      "api": "https://api.polyhaven.com/files/snow_05",
+      "license": "CC0",
+      "status": "selected",
+      "resolution": "1k"
+    },
+    {
+      "id": "snow_field_aerial",
+      "use": "landscape",
+      "source": "https://polyhaven.com/a/snow_field_aerial",
+      "api": "https://api.polyhaven.com/files/snow_field_aerial",
+      "license": "CC0",
+      "status": "selected",
+      "resolution": "1k"
+    },
+    {
+      "id": "snow_03",
+      "use": "paths",
+      "source": "https://polyhaven.com/a/snow_03",
+      "api": "https://api.polyhaven.com/files/snow_03",
+      "license": "CC0",
+      "status": "selected",
+      "resolution": "1k"
+    },
+    {
+      "id": "snow_field_2",
+      "use": "lighting",
+      "source": "https://polyhaven.com/a/snow_field_2",
+      "api": "https://api.polyhaven.com/files/snow_field_2",
+      "license": "CC0",
+      "status": "selected",
+      "resolution": "1k"
+    }
+  ]
+}
