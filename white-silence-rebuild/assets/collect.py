@@ -18,6 +18,22 @@ for name in ['snow_02','snow_05','factory_wall','concrete_floor_painted','painte
                     print(name,channel,len(data))
                     break
     except Exception as e: print(name,repr(e))
+# Discover public model links from the publisher's own pages.
+import re, html, urllib.parse
+for page in ['https://vinish.dev/free-3d-models/soldiers','https://vinish.dev/free-3d-models/military-game-worlds/army-base-compound']:
+    try:
+        source=html.unescape(fetch(page).decode()).replace('\\/','/')
+        urls=set(re.findall(r'https://models\.vinish\.dev/[^"\s<>\\]+?\.glb',source))
+        print('Model links',page,sorted(urls))
+        for url in sorted(urls):
+            name=urllib.parse.urlparse(url).path.split('/')[-1]
+            if any(k in name.lower() for k in ['winter','infantry','checkpoint','barracks','motor-pool']):
+                data=fetch(url)
+                if data[:4]!=b'glTF': raise ValueError('Not GLB '+url)
+                (out/name).write_bytes(data)
+                print('Downloaded model',name,len(data))
+    except Exception as e: print('Model collection',repr(e))
+
 for p in out.rglob('*.glb'):
     data=p.read_bytes()
     magic,version,length=struct.unpack_from('<4sII',data)
