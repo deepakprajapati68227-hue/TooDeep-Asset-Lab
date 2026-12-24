@@ -44,6 +44,18 @@ for name in ['winter-soldier','infantry-soldier']:
         print('Downloaded model',name,len(data))
     except Exception as e: print('Model download failed',name,repr(e))
 
+# Candidate URLs follow the working publisher CDN layout; validate before accepting.
+for name in ['army-gate-checkpoint','army-barracks','army-watchtower']:
+    for folder in ['military-game-worlds','army-base-compound','military-game-worlds/army-base-compound']:
+        try:
+            url='https://vinish-models.pages.dev/'+folder+'/'+name+'.glb'
+            data=fetch(url)
+            assert data[:4]==b'glTF'
+            (out/(name+'.glb')).write_bytes(data)
+            print('Downloaded building',name,url,len(data))
+            break
+        except Exception as e: print('Building candidate failed',url,repr(e))
+
 for p in out.rglob('*.glb'):
     data=p.read_bytes()
     magic,version,length=struct.unpack_from('<4sII',data)
