@@ -1,0 +1,6 @@
+import * as THREE from 'three';
+export class Player {
+ constructor(camera,controls,height,models){Object.assign(this,{camera,controls,height,velocity:new THREE.Vector3(),position:new THREE.Vector3(0,0,15),boxes:[]});this.position.y=height(0,15);for(const model of models){model.updateMatrixWorld(true);model.traverse(o=>{if(!o.isMesh)return;const b=new THREE.Box3().setFromObject(o);if(b.max.y-b.min.y>.35)this.boxes.push(b);});}}
+ blocked(x,z){return this.boxes.some(b=>x+.32>b.min.x&&x-.32<b.max.x&&z+.32>b.min.z&&z-.32<b.max.z&&this.position.y+1.5>b.min.y&&this.position.y+.25<b.max.y);}
+ update(dt){dt=Math.min(dt,.05);const m=this.controls.movement(),speed=m.crouch?1.8:m.sprint?6:3.5;const a=1-Math.exp(-dt*12);this.velocity.x=THREE.MathUtils.lerp(this.velocity.x,m.x*speed,a);this.velocity.z=THREE.MathUtils.lerp(this.velocity.z,m.z*speed,a);const p=this.position,x=THREE.MathUtils.clamp(p.x+this.velocity.x*dt,-170,170),z=THREE.MathUtils.clamp(p.z+this.velocity.z*dt,-170,170);if(!this.blocked(x,p.z))p.x=x;else this.velocity.x=0;if(!this.blocked(p.x,z))p.z=z;else this.velocity.z=0;p.y=this.height(p.x,p.z);const eye=m.crouch?1.05:1.68;this.camera.position.set(p.x,THREE.MathUtils.lerp(this.camera.position.y,p.y+eye,a),p.z);}
+}
